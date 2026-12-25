@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeForge Italia — Bot Discord & Siti Web su misura</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --bg-dark: #090e1a;
+            --bg-card: rgba(15, 24, 42, 0.75);
+            --cyan: #00e5ff;
+            --cyan-glow: rgba(0, 229, 255, 0.25);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(0, 229, 255, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            /* Griglia tecnologica di sfondo */
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(0, 229, 255, 0.12) 0%, transparent 55%),
+                linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 14, 26, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .navbar {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 119, 255, 0.2));
+            border: 1px solid var(--cyan);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan);
+            font-size: 1.1rem;
+            box-shadow: 0 0 15px var(--cyan-glow);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text strong {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            color: var(--cyan);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-discord-sm {
+            background: var(--cyan);
+            color: #050a14;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 18px var(--cyan-glow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-discord-sm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.5);
+        }
+
+        .italy-badge {
+            display: flex;
+            width: 22px;
+            height: 15px;
+            border-radius: 3px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .italy-badge span { flex: 1; }
+        .it-g { background: #009246; }
+        .it-w { background: #ffffff; }
+        .it-r { background: #ce2b37; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 85px 24px 65px;
+            text-align: center;
+        }
+
+        /* Decorazioni codice sullo sfondo come nell'immagine */
+        .code-deco {
+            position: absolute;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: rgba(0, 229, 255, 0.28);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .code-top-right {
+            top: 45px;
+            right: 40px;
+            text-align: left;
+        }
+
+        .code-bottom-left {
+            bottom: 35px;
+            left: 50px;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #e2e8f0;
+            margin-bottom: 26px;
+        }
+
+        .pill-badge i {
+            color: #facc15;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 5vw, 3.45rem);
+            font-weight: 800;
+            line-height: 1.18;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--cyan);
+            text-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+        }
+
+        .hero p {
+            max-width: 620px;
+            margin: 0 auto 34px;
+            color: var(--text-muted);
+            font-size: 1.08rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .btn-primary {
+            background: var(--cyan);
+            color: #050a14;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 25px var(--cyan-glow);
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.55);
+        }
+
+        .btn-secondary {
+            background: rgba(15, 23, 42, 0.7);
+            color: var(--text-main);
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.98rem;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .sub-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- CARDS SERVIZI --- */
+        .services-section {
+            max-width: 1100px;
+            margin: 10px auto 80px;
+            padding: 0 24px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 36px 28px;
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 0 25px rgba(0, 229, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--cyan);
+            box-shadow: inset 0 0 30px rgba(0, 229, 255, 0.08), 0 0 25px rgba(0, 229, 255, 0.2);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--cyan);
+            text-shadow: 0 0 15px var(--cyan-glow);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card ul li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .card ul li i {
+            color: var(--cyan);
+            font-size: 0.85rem;
+        }
+
+        /* --- SEZIONE COME FUNZIONA / PORTFOLIO --- */
+        .extra-section {
+            max-width: 1100px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 36px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .step-box {
+            background: rgba(15, 24, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 26px 22px;
+        }
+
+        .step-num {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            line-height: 32px;
+            border-radius: 50%;
+            background: var(--cyan);
+            color: #050a14;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 32px 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .code-deco { display: none; }
+            .hero { padding-top: 55px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <div class="logo-text">
+                    <strong>CodeForge</strong>
+                    <span>ITALIA</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#servizi">Servizi</a></li>
+                <li><a href="#come-funziona">Come funziona</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="https://discord.gg/34shJE7VaJ" target="_blank" class="btn-discord-sm">
+                    <i class="fa-brands fa-discord"></i> Entra su Discord
+                </a>
+                <div class="italy-badge" title="Made in Italy">
+                    <span class="it-g"></span>
+                    <span class="it-w"></span>
+                    <span class="it-r"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="code-deco code-top-right">
+            def codeforge():<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;return "Success"
+        </div>
+        <div class="code-deco code-bottom-left">&lt;html&gt;</div>
+
+        <div class="pill-badge">
+            <i class="fa-solid fa-bolt"></i> COMMUNITY &amp; SVILUPPO ITALIANO
+        </div>
+
+        <h1>
+            Forgiamo il tuo <span class="highlight">Bot Discord</span><br>
+            e il tuo <span class="highlight">Sito Web</span> su misura.
+        </h1>
+
+        <p>
+            Sviluppo gratuito in Python, HTML, CSS e JavaScript per la tua community o il tuo server.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="INSERISCI_QUI_IL_TUO_LINK_DISCORD" target="_blank" class="btn-primary">
+                <i class="fa-brands fa-discord"></i> Ordina ora su Discord
+            </a>
+            <a href="#portfolio" class="btn-secondary">
+                Guarda i progetti <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="sub-note">
+            🚀 Progetti 100% gratuiti per far crescere la community
+        </div>
+    </section>
+
+    <section id="servizi" class="services-section">
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <h3>Bot Discord<br>(Python)</h3>
+                </div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Ticket con pulsanti</li>
+                    <li><i class="fa-solid fa-check"></i> Moderazione &amp; Anti-Spam</li>
+                    <li><i class="fa-solid fa-check"></i> Ruoli automatici</li>
+                    <li><i class="fa-solid fa-check"></i> Minecraft Integration</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3>Siti Web<br>(HTML/CSS/JS)</h3>
+                </div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Landing Page moderne</li>
+                    <li><i class="fa-solid fa-check"></i> Responsive Design (PC &amp; Mobile)</li>
+                    <li><i class="fa-solid fa-check"></i> Pagine Portfolio</li>
+                    <li><i class="fa-solid fa-check"></i> CSS &amp; Animazioni su misura</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h3>100% Gratuito</h3>
+                </div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Sviluppo senza costi</li>
+                    <li><i class="fa-solid fa-check"></i> Supporto dedicato su ticket</li>
+                    <li><i class="fa-solid fa-check"></i> Recensioni trasparenti</li>
+                    <li><i class="fa-solid fa-check"></i> Consegna diretta dei file</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="come-funziona" class="extra-section">
+        <h2 class="section-title">Come richiedere il tuo progetto</h2>
+        <p class="section-subtitle">Bastano 3 semplici passaggi su Discord</p>
+
+        <div class="steps-grid">
+            <div class="step-box">
+                <span class="step-num">1</span>
+                <h3>Entra nel Server</h3>
+                <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.92rem;">
+                    Unisciti alla community di CodeForge Italia su Discord.
+                </p>
+            </div>
+            <div class="step-box">
+                <span class="step-num">2</span>
+                <h3>Apri un Ticket</h3>
+                <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.92rem;">
+                    Vai in #apri-un-ordine e descrivi il Bot o il Sito Web che vorresti.
+                </p>
+            </div>
+            <div class="step-box">
+                <span class="step-num">3</span>
+                <h3>Ricevi i File Gratis</h3>
+                <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.92rem;">
+                    Realizziamo il codice su misura e te lo consegniamo pronto all'uso.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="extra-section">
+        <h2 class="section-title">I Nostri Progetti</h2>
+        <p class="section-subtitle">Alcuni dei lavori creati per la community</p>
+
+        <div class="steps-grid">
+            <div class="step-box">
+                <h3>🤖 CodeForge All-In-One Bot</h3>
+                <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.92rem;">
+                    Bot multifunzione in Python con ticket, ruoli, honeypot e stato server Minecraft.
+                </p>
+            </div>
+            <div class="step-box">
+                <h3>🌐 CodeForge Official Web</h3>
+                <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.92rem;">
+                    Landing page moderna in HTML/CSS/JS con tema dark neon.
+                </p>
+            </div>
+            <div class="step-box">
+                <h3>✨ Il tuo prossimo progetto</h3>
+                <p style="color: var(--text-muted); margin-top: 8px; font-size: 0.92rem;">
+                    Apri un ticket su Discord e diventa il prossimo progetto nel nostro portfolio!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <strong>CodeForge Italia</strong> — Tutti i diritti riservati. Realizzato con passione per la community.</p>
+    </footer>
+
+</body>
+</html>
